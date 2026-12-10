@@ -2,6 +2,11 @@
 
 在 MiniMax Code 的输入框上方显示**当前模型所属供应商的 API 余额**，切换模型即时跟随，默认每 10 秒自动刷新一次。
 
+- **开箱支持 6 家厂商**：DeepSeek、MiniMax（含订阅 Key）、智谱 BigModel、Moonshot / Kimi、SiliconFlow、OpenRouter
+- **3 家已用真实账户实测**：DeepSeek、MiniMax、智谱 BigModel；其余按官方文档实现，接口对不上时优雅降级，绝不乱猜数字
+- **零代码扩展**：任何新厂商只需在 `balance-providers.json` 里写一条 JSON（域名 + 路径 + 取值路径），不用改代码
+- **隐私**：只向 `config.yaml` 里该供应商自己的域名发请求，密钥只在本机进程内存里用一次，无遥测、无日志
+
 
 ## 它解决什么
 
@@ -11,6 +16,7 @@
 ```
 DeepSeek · ¥26.92      [刷新余额]
 MiniMax · ¥18.80       [刷新余额]
+智谱 · ¥9.77           [刷新余额]
 ```
 
 换模型 → 这一行自动换成新供应商的余额，不用手动改配置。
