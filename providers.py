@@ -264,6 +264,42 @@ def fetch_openrouter(base_url, api_key, name, spec):
     return failure("openrouter", last, "OpenRouter 余额接口没有返回可用数据")
 
 
+def fetch_zhipu(base_url, api_key, name, spec):
+    # bigmodel.cn 端点已用真实账户实测（控制台内部接口，非官方公开 API）。
+    # z.ai 国际站同一路径是 best-effort 尝试，失败时优雅降级。
+    origin, origins = origins_for(
+        base_url,
+        {"hosts": ["bigmodel", "zhipu", "z.ai"], "origins": ["https://open.bigmodel.cn", "https://api.z.ai"]},
+    )
+    last = (0, "")
+    for candidate in origins:
+        status, payload, text = get_json(
+            candidate + "/api/biz/account/query-customer-account-report",
+            {"Authorization": "Bearer " + api_key, "Accept": "application/json"},
+        )
+        last = (status, text)
+        if status != 200 or not isinstance(payload, dict):
+            continue
+        data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+        total = as_float(data.get("availableBalance"))
+        if total is None:
+            total = as_float(data.get("balance"))
+        if total is None:
+            continue
+        return {
+            "ok": True,
+            "source": "zhipu",
+            "currency": "USD" if "z.ai" in candidate else "CNY",
+            "total": total,
+            "cash": as_float(data.get("rechargeAmount")),
+            "voucher": as_float(data.get("giveAmount")),
+            "frozen": as_float(data.get("frozenBalance")),
+            "used": as_float(data.get("totalSpendAmount")),
+            "via": candidate,
+        }
+    return failure("zhipu", last, "智谱余额接口没有返回可用数据（Coding Plan 套餐额度暂不在支持范围）")
+
+
 # --------------------------------------------------------------------------- registry
 
 # match: substrings looked for in the host name. first match wins.
@@ -273,6 +309,7 @@ BUILTIN_ADAPTERS = [
     {"id": "moonshot", "label": "Moonshot", "match": ["moonshot", "kimi"], "fetch": fetch_moonshot},
     {"id": "siliconflow", "label": "SiliconFlow", "match": ["siliconflow"], "fetch": fetch_siliconflow},
     {"id": "openrouter", "label": "OpenRouter", "match": ["openrouter"], "fetch": fetch_openrouter},
+    {"id": "zhipu", "label": "智谱 BigModel", "match": ["bigmodel", "zhipu", "z.ai"], "fetch": fetch_zhipu},
 ]
 
 
