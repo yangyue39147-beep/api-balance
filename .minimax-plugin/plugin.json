@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "api-balance",
+  "displayName": "API 余额",
+  "version": "1.0.0",
+  "description": "在输入框上方显示当前模型所属供应商的 API 余额，支持多家供应商与自定义配置",
+  "author": "MiniMax Code",
+  "icon": "icon.png",
+  "category": "Other",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [
+    "balance.mcp.json"
+  ],
+  "skills": [],
+  "hooks": [
+    "hooks/hooks.json"
+  ]
+}

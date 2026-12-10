@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "balance": {
+      "type": "stdio",
+      "command": "py",
+      "args": [
+        "-3",
+        "./balance_server.py"
+      ],
+      "env": {},
+      "description": "Queries the balance of the API provider that serves the current model.",
+      "timeout": 30000
+    }
+  }
+}

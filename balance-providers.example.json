@@ -1,0 +1,36 @@
+{
+  "_comment": "复制为 balance-providers.json 后填写。match 是域名片段，amount_paths 是返回值里的取值路径，按顺序取第一个非空值。",
+  "providers": [
+    {
+      "id": "acme",
+      "label": "Acme AI",
+      "match": "acme.example",
+      "path": "/v1/balance",
+      "auth": "bearer",
+      "amount_paths": [
+        "data.balance",
+        "data.available_balance",
+        "balance"
+      ],
+      "cash_paths": [
+        "data.cash_balance"
+      ],
+      "voucher_paths": [
+        "data.voucher_balance"
+      ],
+      "currency": "CNY"
+    },
+    {
+      "id": "acme-query-key",
+      "label": "Acme（key 放 query）",
+      "match": "acme2.example",
+      "path": "/api/v1/credits",
+      "auth": "query",
+      "header": "api_key",
+      "amount_paths": [
+        "result.remain"
+      ],
+      "currency": "USD"
+    }
+  ]
+}
