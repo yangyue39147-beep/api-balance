@@ -23,13 +23,15 @@ MiniMax · ¥18.80       [刷新余额]
 | MiniMax | `GET /account/query_balance`（注意不在 `/v1` 下） | ✅ 已实测 |
 | MiniMax 订阅 Key (`sk-cp-`) | `GET /v1/token_plan/remains` → 剩余百分比 | ✅ 已实测 |
 | Moonshot / Kimi | `GET /v1/users/me/balance` | ⚠️ 按官方文档实现，未实测 |
+| 智谱 BigModel（bigmodel.cn） | `GET /api/biz/account/query-customer-account-report` | ✅ 已实测（控制台内部接口，非官方公开 API） |
+| 智谱 z.ai 国际站 | 同上端点，best-effort 尝试 | ⚠️ 未实测 |
 | SiliconFlow | `GET /v1/user/info` | ⚠️ 按官方文档实现，未实测 |
 | OpenRouter | `GET /api/v1/credits`（credits − usage） | ⚠️ 按官方文档实现，未实测 |
 | 其它 | 见下文自定义 | ➕ 可自行添加 |
 
 标 ⚠️ 的适配器没有可用账号验证，接口按各家文档实现；如果对不上，欢迎提 issue 附返回体。
 
-**OpenAI / Anthropic / Gemini / 智谱 等没有公开的余额接口**，插件会显示「不支持」而不是乱猜一个数字。
+**OpenAI / Anthropic / Gemini 等没有公开的余额接口**，插件会显示「不支持」而不是乱猜一个数字。智谱的余额走的是控制台内部接口，官方未发布文档，平台改版可能导致失效，届时会优雅降级回「不支持」。
 
 ## 安装
 

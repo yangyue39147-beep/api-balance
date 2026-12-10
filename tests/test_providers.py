@@ -96,6 +96,25 @@ def test_openrouter_remaining():
     assert result["currency"] == "USD", result
 
 
+def test_zhipu_bigmodel():
+    fake(200, {"code": 200, "msg": "操作成功", "success": True,
+               "data": {"balance": 10.0, "availableBalance": 10.0, "rechargeAmount": 10.0,
+                        "giveAmount": 0.0, "totalSpendAmount": 0.0, "frozenBalance": 0.0}})
+    result = providers.query("https://open.bigmodel.cn/api/paas/v4", "key-x", "Zhipu AI API")
+    assert result["ok"] is True, result
+    assert abs(result["total"] - 10.0) < 1e-9, result
+    assert result["currency"] == "CNY", result
+    assert result["source"] == "zhipu", result
+    assert result["via"] == "https://open.bigmodel.cn", result
+
+
+def test_zhipu_fallback_balance_field():
+    fake(200, {"success": True, "data": {"balance": 7.5}})
+    result = providers.query("https://open.bigmodel.cn/api/paas/v4", "key-x", "Zhipu")
+    assert result["ok"] is True, result
+    assert abs(result["total"] - 7.5) < 1e-9, result
+
+
 def test_unsupported_host():
     fake(200, {})
     result = providers.query("https://api.openai.com/v1", "sk-x", "OpenAI")
